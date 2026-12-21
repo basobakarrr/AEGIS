@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aid Management | AEGIS</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>AEGIS</h2>
+            <p>Disaster Intelligence System</p>
+        </div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'disaster_reports' %}">Disaster Reports</a>
+            <a href="{% url 'disaster_map' %}">Disaster Map</a>
+            <a href="{% url 'ai_analysis' %}">AI Analysis</a>
+            <a href="{% url 'aid_management' %}" class="active">Aid Management</a>
+            <a href="{% url 'volunteer_management' %}">Volunteer Management</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>AEGIS v1.0</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Aid Management</h1>
+                <p>Disaster Relief & Aid Distribution Center</p>
+            </div>
+            <div class="admin">Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h2>Disaster Aid Management</h2>
+            <p>
+                Pengelolaan dan pemantauan bantuan untuk
+                masyarakat terdampak bencana.
+            </p>
+            <span>Integrated Humanitarian Aid Management</span>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Aid Activities</p>
+                <h2>0</h2>
+                <span>Recorded aid activities</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Available Supplies</p>
+                <h2>0</h2>
+                <span>Registered aid supplies</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Distribution Status</p>
+                <h2>Pending</h2>
+                <span>Aid distribution monitoring</span>
+            </div>
+        </section>
+
+        <section class="bottom-section">
+            <div class="panel">
+                <h3>Aid Distribution</h3>
+                <p>
+                    Informasi distribusi bantuan ke wilayah terdampak.
+                </p>
+                <div class="risk-placeholder">
+                    No Aid Distribution Data
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Available Resources</h3>
+                <p>
+                    Data persediaan logistik dan kebutuhan bantuan.
+                </p>
+                <div class="risk-placeholder">
+                    No Resource Data
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 AEGIS — Disaster Intelligence System
+        </footer>
+    </main>
+
+</body>
+</html>

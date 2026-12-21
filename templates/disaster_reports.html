@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Reports | AEGIS</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <h2>AEGIS</h2>
+        <p>Disaster Intelligence System</p>
+    </div>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'disaster_reports' %}">Disaster Reports</a>
+        <a href="{% url 'disaster_map' %}">Disaster Map</a>
+        <a href="{% url 'ai_analysis' %}">AI Analysis</a>
+        <a href="{% url 'aid_management' %}">Aid Management</a>
+        <a href="{% url 'volunteer_management' %}">Volunteer Management</a>
+    </nav>
+
+    <div class="sidebar-bottom">AEGIS v1.0</div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Disaster Reports</h1>
+            <p>Manage and monitor disaster reports</p>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <h2>Disaster Reporting Center</h2>
+        <p>Kelola informasi dan laporan kejadian bencana melalui AEGIS.</p>
+    </section>
+
+    <!-- FORM LAPORAN -->
+    <section class="panel">
+        <h3>Submit Disaster Report</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error-message">
+                    <p>Mohon periksa kembali data yang kamu masukkan.</p>
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <h4>Informasi Bencana</h4>
+
+            <div class="form-grid">
+                <div>
+                    <label for="{{ form.title.id_for_label }}">Judul Laporan</label>
+                    {{ form.title }}
+                </div>
+
+                <div>
+                    <label for="{{ form.disaster_type.id_for_label }}">Jenis Bencana</label>
+                    {{ form.disaster_type }}
+                </div>
+
+                <div>
+                    <label for="{{ form.location.id_for_label }}">Lokasi</label>
+                    {{ form.location }}
+                </div>
+
+                <div>
+                    <label for="{{ form.risk_level.id_for_label }}">Tingkat Risiko</label>
+                    {{ form.risk_level }}
+                </div>
+
+                <div>
+                    <label for="{{ form.latitude.id_for_label }}">Latitude</label>
+                    {{ form.latitude }}
+                </div>
+
+                <div>
+                    <label for="{{ form.longitude.id_for_label }}">Longitude</label>
+                    {{ form.longitude }}
+                </div>
+            </div>
+
+            <div style="margin-top:15px;">
+                <label for="{{ form.description.id_for_label }}">Deskripsi Bencana</label>
+                {{ form.description }}
+            </div>
+
+            <hr style="margin:25px 0;">
+
+            <h4>Data Dampak Bencana</h4>
+            <p>Masukkan jumlah dampak yang diketahui. Isi 0 jika memang tidak ada.</p>
+
+            <div class="form-grid">
+                <div>
+                    <label for="{{ form.fatalities.id_for_label }}">Korban Meninggal</label>
+                    {{ form.fatalities }}
+                </div>
+
+                <div>
+                    <label for="{{ form.injured.id_for_label }}">Korban Luka-luka</label>
+                    {{ form.injured }}
+                </div>
+
+                <div>
+                    <label for="{{ form.evacuated.id_for_label }}">Jumlah Pengungsi</label>
+                    {{ form.evacuated }}
+                </div>
+
+                <div>
+                    <label for="{{ form.houses_damaged.id_for_label }}">Rumah Rusak</label>
+                    {{ form.houses_damaged }}
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" style="margin-top:20px;">
+                Submit Report
+            </button>
+        </form>
+    </section>
+
+    <!-- DAFTAR LAPORAN -->
+    <section class="panel" style="margin-top:25px;">
+        <h3>Disaster Report Records</h3>
+
+        <form method="GET" class="filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Cari judul atau lokasi..."
+                value="{{ search }}"
+            >
+
+            <select name="disaster_type">
+                <option value="">Semua Jenis Bencana</option>
+
+                {% for value, label in disaster_choices %}
+                <option value="{{ value }}"
+                    {% if selected_disaster_type == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="risk_level">
+                <option value="">Semua Tingkat Risiko</option>
+
+                {% for value, label in risk_choices %}
+                <option value="{{ value }}"
+                    {% if selected_risk_level == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="submit-btn">
+                Cari / Filter
+            </button>
+
+            <a href="{% url 'disaster_reports' %}" class="reset-btn">
+                Reset
+            </a>
+
+        </form>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Risk Level</th>
+                        <th>Fatalities</th>
+                        <th>Injured</th>
+                        <th>Evacuated</th>
+                        <th>Houses Damaged</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>{{ report.title }}</td>
+                        <td>{{ report.get_disaster_type_display }}</td>
+                        <td>{{ report.location }}</td>
+                        <td>{{ report.get_risk_level_display }}</td>
+                        <td>{{ report.fatalities }}</td>
+                        <td>{{ report.injured }}</td>
+                        <td>{{ report.evacuated }}</td>
+                        <td>{{ report.houses_damaged }}</td>
+                        <td>{{ report.get_status_display }}</td>
+                        <td>{{ report.reported_at|date:"d M Y H:i" }}</td>
+
+                        <td>
+                            <form method="POST"
+                                action="{% url 'update_report_status' report.id %}">
+
+                                {% csrf_token %}
+
+                                <select name="status">
+                                    {% for value, label in report.STATUS_CHOICES %}
+                                    <option value="{{ value }}"
+                                        {% if report.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+
+                                <button type="submit" class="submit-btn">
+                                    Update
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="11">Laporan tidak ditemukan.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

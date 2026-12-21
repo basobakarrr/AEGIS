@@ -1,0 +1,551 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Analysis | AEGIS</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .analysis-item {
+            margin-top: 18px;
+        }
+
+        .analysis-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .analysis-progress {
+            height: 9px;
+            background: #26364b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .analysis-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .risk-rendah { background: #22c55e; }
+        .risk-sedang { background: #eab308; }
+        .risk-tinggi { background: #f97316; }
+        .risk-kritis { background: #ef4444; }
+
+        .analysis-card {
+            background: #1b2b40;
+            padding: 14px;
+            border-radius: 9px;
+            margin-top: 12px;
+            border: 1px solid #293b52;
+        }
+
+        .analysis-card h4 {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .analysis-card p {
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 7px;
+            color: #aab8ca;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        .badge-rendah { background: #16834b; }
+        .badge-sedang { background: #a7830a; }
+        .badge-tinggi { background: #c45b16; }
+        .badge-kritis { background: #bd3030; }
+
+        .analysis-note {
+            margin-top: 18px;
+            padding: 13px;
+            background: #1b2b40;
+            border-left: 3px solid #36d6c2;
+            border-radius: 6px;
+            font-size: 11px;
+            line-height: 1.7;
+            color: #b8c6d8;
+        }
+
+        .empty-analysis {
+            text-align: center;
+            padding: 30px 15px;
+            color: #aab8ca;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ml-panel {
+            margin-bottom: 22px;
+        }
+
+        .ml-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .ml-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .ml-field label {
+            font-size: 12px;
+            color: #b8c6d8;
+        }
+
+        .ml-field input,
+        .ml-field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #34465e;
+            border-radius: 6px;
+            background: #132238;
+            color: white;
+            outline: none;
+        }
+
+        .ml-field input:focus,
+        .ml-field select:focus {
+            border-color: #36d6c2;
+        }
+
+        .ml-button {
+            grid-column: 1 / -1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #16a899;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ml-button:hover {
+            background: #128b80;
+        }
+
+        .ml-result {
+            margin-top: 20px;
+            padding: 18px;
+            border: 1px solid #36d6c2;
+            border-radius: 8px;
+            background: #142d3b;
+        }
+
+        .ml-result h3 {
+            color: #36d6c2;
+            margin-bottom: 12px;
+        }
+
+        .ml-result p {
+            color: #d5e3ef;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .ml-error {
+            margin-top: 15px;
+            padding: 12px;
+            background: #48252b;
+            border: 1px solid #bd4545;
+            border-radius: 6px;
+            color: #ffb5b5;
+            font-size: 12px;
+        }
+
+        .ml-note {
+            margin-top: 15px;
+            color: #aab8ca;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .ml-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h2>AEGIS</h2>
+        <p>Disaster Intelligence System</p>
+    </div>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'disaster_reports' %}">Disaster Reports</a>
+        <a href="{% url 'disaster_map' %}">Disaster Map</a>
+        <a href="{% url 'ai_analysis' %}" class="active">AI Analysis</a>
+        <a href="{% url 'aid_management' %}">Aid Management</a>
+        <a href="{% url 'volunteer_management' %}">Volunteer Management</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <span>AEGIS v1.0</span>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>AI Analysis</h1>
+            <p>Artificial Intelligence Disaster Risk Analysis</p>
+        </div>
+
+        <div class="admin">Administrator</div>
+    </header>
+
+    <section class="welcome">
+        <h2>AI Disaster Intelligence</h2>
+
+        <p>
+            Sistem analisis dan pemantauan tingkat risiko bencana
+            berdasarkan laporan yang tersimpan di AEGIS.
+        </p>
+
+        <span>Disaster Risk Assessment & Decision Support</span>
+    </section>
+
+    <!-- MACHINE LEARNING CLASSIFICATION -->
+<section class="panel ml-panel">
+
+    <h3>Machine Learning Disaster Classification</h3>
+
+    <p>
+        Masukkan data rekapitulasi kejadian dan dampak
+        untuk mengklasifikasikan jenis bencana menggunakan
+        model Random Forest AEGIS.
+    </p>
+
+    <form method="POST" class="ml-form">
+
+        {% csrf_token %}
+
+        <div class="ml-field">
+            <label for="year">Tahun Data</label>
+            <input
+                type="number"
+                id="year"
+                name="year"
+                min="2002"
+                max="2022"
+                value="{{ prediction_values.year }}"
+                placeholder="Contoh: 2020"
+                required
+            >
+        </div>
+
+        <div class="ml-field">
+            <label for="amount">Jumlah Kejadian</label>
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="0"
+                value="{{ prediction_values.amount }}"
+                placeholder="Contoh: 120"
+                required
+            >
+        </div>
+
+        <div class="ml-field">
+            <label for="province">Provinsi</label>
+            <select id="province" name="province" required>
+                <option value="">Pilih Provinsi</option>
+
+                <option
+                    value="Jawa Tengah"
+                    {% if prediction_values.province == 'Jawa Tengah' %}selected{% endif %}
+                >
+                    Jawa Tengah
+                </option>
+
+                <option
+                    value="Jawa Timur"
+                    {% if prediction_values.province == 'Jawa Timur' %}selected{% endif %}
+                >
+                    Jawa Timur
+                </option>
+            </select>
+        </div>
+
+        <div class="ml-field">
+            <label for="died">Korban Meninggal</label>
+            <input
+                type="number"
+                id="died"
+                name="died"
+                min="0"
+                value="{{ prediction_values.died }}"
+                placeholder="Opsional"
+            >
+        </div>
+
+        <div class="ml-field">
+            <label for="injured">Korban Luka</label>
+            <input
+                type="number"
+                id="injured"
+                name="injured"
+                min="0"
+                value="{{ prediction_values.injured }}"
+                placeholder="Opsional"
+            >
+        </div>
+
+        <div class="ml-field">
+            <label for="evacuate">Jumlah Pengungsi</label>
+            <input
+                type="number"
+                id="evacuate"
+                name="evacuate"
+                min="0"
+                value="{{ prediction_values.evacuate }}"
+                placeholder="Opsional"
+            >
+        </div>
+
+        <div class="ml-field">
+            <label for="house">Rumah Terdampak</label>
+            <input
+                type="number"
+                id="house"
+                name="house"
+                min="0"
+                value="{{ prediction_values.house }}"
+                placeholder="Opsional"
+            >
+        </div>
+
+        <button type="submit" class="ml-button">
+            Run Machine Learning Prediction
+        </button>
+
+    </form>
+
+    {% if prediction_error %}
+        <div class="ml-error">
+            {{ prediction_error }}
+        </div>
+    {% endif %}
+
+    {% if prediction_result %}
+
+        <div class="ml-result">
+
+            <h3>ML Prediction Result</h3>
+
+            <p>
+                <strong>Predicted Disaster:</strong>
+                {{ prediction_result.disaster }}
+            </p>
+
+            <p>
+                <strong>Confidence Score:</strong>
+                <strong>{{ prediction_result.confidence }}%</strong>
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <div class="ml-note">
+        Model menggunakan Random Forest Classifier dengan
+        preprocessing otomatis. Confidence merupakan skor
+        probabilitas model, bukan jaminan kebenaran prediksi.
+        Hasil bersifat eksperimental dan perlu diverifikasi.
+    </div>
+
+</section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Analysis Status</p>
+
+            <h2 style="font-size: 23px;">
+                {{ analysis_status }}
+            </h2>
+
+            <span>Risk assessment system</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Available Reports</p>
+
+            <h2>{{ total_reports }}</h2>
+
+            <span>Reports analyzed</span>
+        </div>
+
+        <div class="stat-card">
+            <p>High Priority Reports</p>
+
+            <h2>{{ high_risk_count }}</h2>
+
+            <span>High and critical risk</span>
+        </div>
+
+    </section>
+
+    <!-- ANALYSIS CONTENT -->
+    <section class="analysis-grid">
+
+        <!-- RISK DISTRIBUTION -->
+        <div class="panel">
+
+            <h3>Disaster Risk Distribution</h3>
+
+            <p>
+                Distribution of disaster reports based on risk level.
+            </p>
+
+            {% if total_reports > 0 %}
+
+                {% for item in risk_summary %}
+
+                    <div class="analysis-item">
+
+                        <div class="analysis-header">
+
+                            <span>{{ item.label }}</span>
+
+                            <strong>
+                                {{ item.count }} Reports
+                                ({{ item.percentage }}%)
+                            </strong>
+
+                        </div>
+
+                        <div class="analysis-progress">
+
+                            <div
+                                class="analysis-fill risk-{{ item.code }}"
+                                style="width: {{ item.percentage }}%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-analysis">
+                    No disaster reports available for analysis.
+                </div>
+
+            {% endif %}
+
+            <div class="analysis-note">
+                Risk distribution is calculated from the risk levels
+                recorded in the AEGIS disaster report database.
+            </div>
+
+        </div>
+
+        <!-- PREDICTION / ASSESSMENT -->
+        <div class="panel">
+
+            <h3>Disaster Risk Assessment</h3>
+
+            <p>
+                Risk assessment results and handling recommendations.
+            </p>
+
+            {% if analyzed_reports %}
+
+                {% for item in analyzed_reports %}
+
+                    <div class="analysis-card">
+
+                        <h4>
+                            {{ item.report.title }}
+                        </h4>
+
+                        <span style="font-size: 11px; color: #aab8ca;">
+                            {{ item.report.get_disaster_type_display }}
+                            — {{ item.report.location }}
+                        </span>
+
+                        <br>
+
+                        <span class="risk-badge badge-{{ item.report.risk_level }}">
+                            {{ item.report.get_risk_level_display }}
+                        </span>
+
+                        <p>
+                            <strong>Recommendation:</strong>
+                            {{ item.recommendation }}
+                        </p>
+
+                        <p>
+                            Report status:
+                            {{ item.report.get_status_display }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-analysis">
+                    Waiting for disaster reports...
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 AEGIS — Disaster Intelligence System
+    </footer>
+
+</main>
+
+</body>
+</html>

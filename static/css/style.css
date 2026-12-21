@@ -1,0 +1,670 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #e5eaf3;
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #111c30;
+    padding: 30px 20px;
+    position: fixed;
+}
+
+.brand h2 {
+    color: #35d0ba;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.brand p {
+    color: #8b9bb4;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+nav {
+    margin-top: 55px;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: #aab8cc;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #1d3449;
+    color: #35d0ba;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    color: #72839c;
+    font-size: 12px;
+}
+
+.main-content {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.topbar p {
+    color: #8291a8;
+    margin-top: 8px;
+}
+
+.admin {
+    background: #17283c;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #35d0ba;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #123c50, #172747);
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #c0d4e7;
+    margin-bottom: 12px;
+}
+
+.welcome span {
+    color: #35d0ba;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: #141f32;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #24334a;
+}
+
+.stat-card p,
+.stat-card span,
+.panel p {
+    color: #91a1b8;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    color: #35d0ba;
+    margin: 18px 0 10px;
+}
+
+.bottom-section {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.panel h3 {
+    margin-bottom: 12px;
+}
+
+.map-placeholder,
+.risk-placeholder {
+    margin-top: 20px;
+    min-height: 220px;
+    background: #1b2b41;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #35d0ba;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #71829a;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+form p {
+    margin: 18px 0;
+    color: #aab8cc;
+}
+
+form input,
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #34445b;
+    border-radius: 7px;
+    background: #0b1728;
+    color: #e5eaf3;
+    font-family: Arial, sans-serif;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: 1px solid #35d0ba;
+}
+
+.submit-btn {
+    background: #35d0ba;
+    color: #0b1220;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #24bda8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid #29384e;
+    font-size: 13px;
+}
+
+th {
+    color: #35d0ba;
+}
+
+td {
+    color: #c0ccdc;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+    align-items: center;
+}
+
+.filter-form input,
+.filter-form select {
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #111c2e;
+    color: white;
+    font-size: 14px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-form input::placeholder {
+    color: #94a3b8;
+}
+
+.reset-btn {
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.reset-btn:hover {
+    background: #475569;
+}
+
+/* =========================================
+   AEGIS - DISASTER MAP ENHANCEMENTS
+========================================= */
+
+/* Panel enhancement */
+.main-content .panel {
+    background: linear-gradient(145deg, #17243a, #121d30);
+    border: 1px solid #293b55;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    transition: border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.main-content .panel:hover {
+    border-color: #36516d;
+}
+
+.main-content .panel h3 {
+    color: #e5eaf3;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 16px;
+}
+
+.main-content .panel > p {
+    line-height: 1.7;
+}
+
+/* Analytics layout */
+.main-content .bottom-section {
+    align-items: start;
+    gap: 22px;
+}
+
+.main-content .bottom-section .bottom-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 0;
+}
+
+/* Chart canvas */
+.main-content .panel canvas {
+    max-width: 100%;
+}
+
+/* Analytics text */
+.main-content .panel strong {
+    color: #dce7f5;
+    font-weight: 600;
+}
+
+/* Risk filter */
+#risk-filter {
+    background: #0e1a2b;
+    color: #e5eaf3;
+    border: 1px solid #344862;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+#risk-filter:hover,
+#risk-filter:focus {
+    border-color: #35d0ba;
+    outline: none;
+}
+
+/* Map enhancement */
+#disaster-map {
+    margin-top: 18px;
+    border: 1px solid #344862;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+/* Map legend */
+.main-content .panel > div[style*="border-top"] {
+    margin-top: 28px;
+}
+
+/* Statistics cards */
+.stat-card {
+    transition: transform 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #35d0ba;
+}
+
+/* Welcome section */
+.welcome {
+    border: 1px solid rgba(53, 208, 186, 0.15);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer */
+footer {
+    padding: 18px 0;
+    border-top: 1px solid #24334a;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    .main-content .bottom-section .bottom-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 20px;
+    }
+
+    nav a {
+        padding: 10px;
+        margin-bottom: 0;
+        font-size: 12px;
+    }
+
+    body {
+        display: block;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content .panel {
+        padding: 18px;
+    }
+
+    #disaster-map {
+        height: 380px !important;
+    }
+}
+
+
+/* =================================
+   AEGIS DISASTER MAP LAYOUT
+================================= */
+
+.map-analytics-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 2fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.map-panel {
+    min-width: 0;
+}
+
+.map-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.map-filter label {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.map-filter select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    background: #0b1728;
+    color: white;
+    border: 1px solid #344862;
+}
+
+#disaster-map {
+    width: 100%;
+    height: 430px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.analytics-container {
+    min-width: 0;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.analytics-grid .panel {
+    min-width: 0;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    margin: 15px 0 25px;
+}
+
+.analytics-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 13px 0 6px;
+    font-size: 13px;
+}
+
+.analytics-progress {
+    width: 100%;
+    height: 6px;
+    background: #29384e;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.analytics-progress div {
+    height: 100%;
+    background: #35d0ba;
+    border-radius: 10px;
+}
+
+.map-legend {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #29384e;
+}
+
+.map-legend h3 {
+    margin-bottom: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #aab8cc;
+    font-size: 13px;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-dot.rendah {
+    background: #22c55e;
+}
+
+.legend-dot.sedang {
+    background: #eab308;
+}
+
+.legend-dot.tinggi {
+    background: #f97316;
+}
+
+.legend-dot.kritis {
+    background: #ef4444;
+}
+
+.legend-description {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #29384e;
+    line-height: 1.6;
+    font-size: 12px;
+    color: #8291a8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .map-analytics-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #disaster-map {
+        height: 350px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}
+
+
+/* DISASTER REPORT FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.form-grid > div,
+.panel form > div:not(.form-grid) {
+    min-width: 0;
+}
+
+.panel label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.panel input,
+.panel select,
+.panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    font-family: inherit;
+}
+
+.panel textarea {
+    resize: vertical;
+}
+
+.error-message {
+    padding: 12px;
+    margin-bottom: 15px;
+    color: #a32222;
+    background: #fff0f0;
+    border: 1px solid #efcaca;
+    border-radius: 7px;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,397 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AEGIS | Disaster Management System</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        .dashboard-map {
+            width: 100%;
+            height: 280px;
+            border-radius: 10px;
+            margin-top: 15px;
+            z-index: 1;
+        }
+
+        .risk-summary-item {
+            margin-top: 17px;
+        }
+
+        .risk-summary-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .risk-progress {
+            height: 8px;
+            background: #26364b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .risk-progress-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .risk-rendah { background: #22c55e; }
+        .risk-sedang { background: #eab308; }
+        .risk-tinggi { background: #f97316; }
+        .risk-kritis { background: #ef4444; }
+
+        .risk-total {
+            margin-top: 18px;
+            padding: 12px;
+            background: #1b2b40;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .priority-list {
+            margin-top: 15px;
+        }
+
+        .priority-item {
+            padding: 10px;
+            margin-top: 8px;
+            background: #1b2b40;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        .priority-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .priority-item span {
+            color: #aab8ca;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .empty-data {
+            padding: 20px;
+            text-align: center;
+            color: #aab8ca;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <h2>AEGIS</h2>
+        <p>Disaster Intelligence System</p>
+    </div>
+
+    <nav>
+        <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+        <a href="{% url 'disaster_reports' %}">Disaster Reports</a>
+        <a href="{% url 'disaster_map' %}">Disaster Map</a>
+        <a href="{% url 'ai_analysis' %}">AI Analysis</a>
+        <a href="{% url 'aid_management' %}">Aid Management</a>
+        <a href="{% url 'volunteer_management' %}">Volunteer Management</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <span>AEGIS v1.0</span>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Dashboard Overview</h1>
+            <p>Disaster Monitoring & Response Center</p>
+        </div>
+
+        <div class="admin">Administrator</div>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome to AEGIS</h2>
+        <p>
+            Advanced Emergency Governance & Intelligence System
+        </p>
+        <span>Integrated Disaster Monitoring Platform</span>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Reports</p>
+            <h2>{{ total_reports }}</h2>
+            <span>All disaster reports</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Critical Reports</p>
+            <h2>{{ critical_reports }}</h2>
+            <span>Require immediate attention</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Mapped Reports</p>
+            <h2>{{ mapped_count }}</h2>
+            <span>Reports with coordinates</span>
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="bottom-section">
+
+        <!-- DISASTER MONITORING -->
+        <div class="panel">
+
+            <h3>Disaster Monitoring</h3>
+
+            <p>
+                Real-time visualization of recorded disaster locations.
+            </p>
+
+            <div id="dashboard-map" class="dashboard-map"></div>
+
+            <div style="margin-top: 15px;">
+                <span style="font-size: 12px; color: #aab8ca;">
+                    Total mapped locations:
+                    <strong>{{ mapped_count }}</strong>
+                </span>
+            </div>
+
+            <a
+                href="{% url 'disaster_map' %}"
+                style="
+                    display: inline-block;
+                    margin-top: 15px;
+                    color: #36d6c2;
+                    font-size: 12px;
+                    text-decoration: none;
+                "
+            >
+                Open Full Disaster Map →
+            </a>
+
+        </div>
+
+        <!-- AI RISK ANALYSIS -->
+        <div class="panel">
+
+            <h3>AI Risk Analysis</h3>
+
+            <p>
+                Disaster risk distribution based on recorded reports.
+            </p>
+
+            {% if total_reports > 0 %}
+
+                {% for item in risk_summary %}
+
+                    <div class="risk-summary-item">
+
+                        <div class="risk-summary-header">
+                            <span>{{ item.label }}</span>
+
+                            <strong>
+                                {{ item.count }} Reports
+                                ({{ item.percentage }}%)
+                            </strong>
+                        </div>
+
+                        <div class="risk-progress">
+                            <div
+                                class="risk-progress-fill risk-{{ item.code }}"
+                                style="width: {{ item.percentage }}%;"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="risk-total">
+                    Total analyzed reports:
+                    <strong>{{ total_reports }}</strong>
+                </div>
+
+                <div class="priority-list">
+
+                    <h4>Priority Risk Reports</h4>
+
+                    {% for report in priority_reports %}
+
+                        <div class="priority-item">
+
+                            <strong>{{ report.title }}</strong>
+
+                            <span>
+                                {{ report.location }} |
+                                {{ report.get_disaster_type_display }}
+                            </span>
+
+                            <br>
+
+                            <span class="risk-badge risk-{{ report.risk_level }}">
+                                {{ report.get_risk_level_display }}
+                            </span>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="empty-data">
+                            No high or critical risk reports.
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-data">
+                    No disaster data available for analysis.
+                </div>
+
+            {% endif %}
+
+            <a
+                href="{% url 'ai_analysis' %}"
+                style="
+                    display: inline-block;
+                    margin-top: 15px;
+                    color: #36d6c2;
+                    font-size: 12px;
+                    text-decoration: none;
+                "
+            >
+                Open AI Analysis →
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 AEGIS — Disaster Intelligence System
+    </footer>
+
+</main>
+
+<!-- DATA FROM DJANGO -->
+{{ mapped_reports|json_script:"dashboard-map-data" }}
+
+<!-- LEAFLET JAVASCRIPT -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const reports = JSON.parse(
+        document.getElementById("dashboard-map-data").textContent
+    );
+
+    // Initialize map
+    const map = L.map("dashboard-map").setView(
+        [-7.5666, 110.8167],
+        12
+    );
+
+    // Gunakan URL tile dan API key CARTO yang sama
+    // seperti yang sudah berhasil di disaster_map.html.
+    const CARTO_API_KEY = "cb1_5t3k_1_ef3ae1f9f69f8e81e62478db";
+
+    L.tileLayer(
+        `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5t3k_1_ef3ae1f9f69f8e81e62478db`,
+        {
+            attribution:
+                '&copy; OpenStreetMap contributors, &copy; CARTO',
+            maxZoom: 20
+        }
+    ).addTo(map);
+
+    const riskColors = {
+        rendah: "#22c55e",
+        sedang: "#eab308",
+        tinggi: "#f97316",
+        kritis: "#ef4444"
+    };
+
+    const markers = [];
+
+    reports.forEach(report => {
+
+        if (
+            report.latitude === null ||
+            report.longitude === null
+        ) {
+            return;
+        }
+
+        const color = riskColors[report.risk_level] || "#36d6c2";
+
+        const marker = L.circleMarker(
+            [report.latitude, report.longitude],
+            {
+                radius: 8,
+                fillColor: color,
+                color: "#ffffff",
+                weight: 1,
+                opacity: 1,
+                fillOpacity: 0.9
+            }
+        ).addTo(map);
+
+        marker.bindPopup(`
+            <strong>${report.title}</strong><br>
+            Location: ${report.location}<br>
+            Risk: ${report.risk_level}<br>
+            Status: ${report.status}
+        `);
+
+        markers.push(marker);
+    });
+
+    // Automatically adjust map to marker locations
+    if (markers.length > 0) {
+
+        const markerGroup = L.featureGroup(markers);
+
+        map.fitBounds(
+            markerGroup.getBounds().pad(0.2)
+        );
+
+    }
+
+    // Fix map sizing
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 300);
+
+</script>
+
+</body>
+</html>

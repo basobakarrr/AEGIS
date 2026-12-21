@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Management | AEGIS</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>AEGIS</h2>
+            <p>Disaster Intelligence System</p>
+        </div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'disaster_reports' %}">Disaster Reports</a>
+            <a href="{% url 'disaster_map' %}">Disaster Map</a>
+            <a href="{% url 'ai_analysis' %}">AI Analysis</a>
+            <a href="{% url 'aid_management' %}">Aid Management</a>
+            <a href="{% url 'volunteer_management' %}" class="active">Volunteer Management</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>AEGIS v1.0</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Volunteer Management</h1>
+                <p>Volunteer Coordination & Emergency Response</p>
+            </div>
+            <div class="admin">Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <h2>Volunteer Coordination Center</h2>
+            <p>
+                Pengelolaan relawan dan koordinasi tenaga bantuan
+                dalam penanganan bencana.
+            </p>
+            <span>Integrated Volunteer Management System</span>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Volunteers</p>
+                <h2>0</h2>
+                <span>Registered volunteers</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Active Volunteers</p>
+                <h2>0</h2>
+                <span>Available for deployment</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Assigned Volunteers</p>
+                <h2>0</h2>
+                <span>Volunteers assigned to disasters</span>
+            </div>
+        </section>
+
+        <section class="bottom-section">
+            <div class="panel">
+                <h3>Volunteer Activities</h3>
+                <p>
+                    Aktivitas relawan dalam membantu penanganan bencana.
+                </p>
+                <div class="risk-placeholder">
+                    No Volunteer Activity Data
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Volunteer Coordination</h3>
+                <p>
+                    Informasi penugasan dan koordinasi relawan.
+                </p>
+                <div class="risk-placeholder">
+                    No Volunteer Assignment Data
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 AEGIS — Disaster Intelligence System
+        </footer>
+    </main>
+
+</body>
+</html>
